@@ -12,9 +12,10 @@ _UPDATE_SYSTEM = (
 class RelationshipState:
     """关系状态摘要：维护一段常驻注入的简短文字，承载关系温度与用户近期状态。"""
 
-    def __init__(self, llm):
+    def __init__(self, llm, state_dir=None):
         self.llm = llm
-        self.state_path = os.path.join(Config.MEMORY_DIR, "relationship_state.txt")
+        self.state_dir = state_dir or Config.MEMORY_DIR
+        self.state_path = os.path.join(self.state_dir, "relationship_state.txt")
         self.state = self._load()
 
     def _load(self):
@@ -24,7 +25,7 @@ class RelationshipState:
         return ""
 
     def _save(self):
-        os.makedirs(Config.MEMORY_DIR, exist_ok=True)
+        os.makedirs(self.state_dir, exist_ok=True)
         with open(self.state_path, "w", encoding="utf-8") as f:
             f.write(self.state)
 

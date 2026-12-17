@@ -9,3 +9,5 @@ requests
 streamlit
 python-dotenv
 openai
+fastapi
+uvicorn
